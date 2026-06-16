@@ -1,0 +1,15 @@
+metrics:
+  histograms:
+    - name: tcp_rtt_microseconds
+      help: Global raw microsecond-accurate TCP stack RTT matrix updating on every single ACK received via fentry using lockless Per-CPU arrays
+      table: rtt_dist
+      bucket_type: exp2
+      bucket_min: 0
+      bucket_max: 20
+      bucket_multiplier: 1
+      # FIXED: Label definitions instruct the registry decoder on how to parse the array matrix index keys
+      labels:
+        - name: bucket
+          size: 4
+          decoders:
+            - name: uint
